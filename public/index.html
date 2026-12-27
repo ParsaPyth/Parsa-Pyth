@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Parsa Pyth</title>
+    <meta
+      name="claude:search"
+      content="Bilingual Persian and English portfolio of Parsa Pyth: AI-built websites, AI programming, vibe coding and Python. Monochrome design with dark and light themes and a project showcase."
+    />
+    <meta name="theme-color" content="#0c0d0f" />
+    <link id="ico" rel="icon" type="image/png" />
+    <link id="tch" rel="apple-touch-icon" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marcellus&family=Markazi+Text:wght@500;600&family=Vazirmatn:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0c0d0f;
+        --frame: #eceae6;
+        --ink: #f1f0ed;
+        --mute: #9a9da3;
+        --line: #2b2d32;
+        --card: #141519;
+        --head: "Markazi Text", serif;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        color-scheme: dark;
+      }
+      :root[data-theme="light"] {
+        --bg: #e9e6df;
+        --frame: #f6f3ec;
+        --ink: #222327;
+        --mute: #65676d;
+        --line: #d3cfc6;
+        --card: #f2efe8;
+        color-scheme: light;
+      }
+      :root[lang|="en"] {
+        --head: "Marcellus", serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(16px + env(safe-area-inset-top, 0px));
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          300 16px/1.9 Vazirmatn,
+          sans-serif;
+        transition:
+          background 0.4s,
+          color 0.4s;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid #888;
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--head);
+        font-weight: 500;
+        line-height: 1.25;
+      }
+      .wrap {
+        max-width: 1160px;
+        margin: auto;
+        padding: 14px;
+      }
+      .frame {
+        background: var(--frame);
+        border-radius: 34px;
+        padding: 12px;
+        box-shadow: 0 30px 80px #0006;
+      }
+      .hero {
+        position: relative;
+        min-height: max(660px, 86vh);
+        border-radius: 26px;
+        color: #f4f3f0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 100px clamp(20px, 5vw, 56px) 120px;
+        background: radial-gradient(
+            90% 40% at 60% 66%,
+            #8d877f66,
+            transparent 70%
+          ),
+          linear-gradient(
+            #17191f,
+            #3a3d46 55%,
+            #5a5654 74%,
+            #101114 74.2%,
+            #1b1c20
+          );
+      }
+      .sky {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 26px;
+        pointer-events: none;
+      }
+      .hero > *:not(svg) {
+        position: relative;
+      }
+      nav {
+        position: absolute !important;
+        top: 26px;
+        inset-inline-start: 28px;
+        display: flex;
+        gap: 26px;
+        align-items: center;
+        font-size: 14px;
+      }
+      .logo {
+        font:
+          400 30px/1 Marcellus,
+          serif;
+        direction: ltr;
+      }
+      h1 {
+        font-size: clamp(44px, 7vw, 84px);
+        max-width: 11em;
+        text-shadow: 0 2px 24px #000a;
+      }
+      .sub {
+        max-width: 30em;
+        margin: 12px 0 24px;
+        color: #d6d5d2;
+      }
+      .btn {
+        display: inline-block;
+        border: 1px solid #888a;
+        border-radius: 40px;
+        padding: 8px 24px;
+        transition: 0.25s;
+        background: none;
+      }
+      .btn:hover {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .hero .btn:hover {
+        background: #fff;
+        color: #111;
+      }
+      .tab {
+        position: absolute !important;
+        background: var(--frame);
+        color: var(--ink);
+        z-index: 2;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .top {
+        top: -1px;
+        inset-inline-end: -1px;
+        padding: 2px 4px 10px;
+        padding-inline-start: 12px;
+        border-end-start-radius: 26px;
+      }
+      .bot {
+        bottom: -1px;
+        inset-inline-start: -1px;
+        padding: 14px 20px 4px 20px;
+        border-start-end-radius: 26px;
+        gap: 24px;
+      }
+      .bot b {
+        display: block;
+        font:
+          400 20px/1.3 Marcellus,
+          serif;
+      }
+      .bot small {
+        color: var(--mute);
+        font-size: 12px;
+      }
+      .pill {
+        border: 1px solid var(--line);
+        background: none;
+        border-radius: 30px;
+        height: 40px;
+        min-width: 40px;
+        padding: 0 12px;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+      }
+      .tab i {
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        --c: radial-gradient(
+          circle at var(--at),
+          #0000 23.5px,
+          var(--frame) 24px
+        );
+        background: var(--c);
+      }
+      .top i:first-of-type {
+        left: 100%;
+        top: 0;
+        --at: 100% 100%;
+      }
+      .top i:last-of-type {
+        top: 100%;
+        left: 0;
+        --at: 100% 100%;
+      }
+      .bot i:first-of-type {
+        right: 100%;
+        bottom: 0;
+        --at: 0 0;
+      }
+      .bot i:last-of-type {
+        bottom: 100%;
+        right: 0;
+        --at: 0 0;
+      }
+      [dir="ltr"] .top i:first-of-type {
+        left: auto;
+        right: 100%;
+        --at: 0 100%;
+      }
+      [dir="ltr"] .top i:last-of-type {
+        left: auto;
+        right: 0;
+        --at: 0 100%;
+      }
+      [dir="ltr"] .bot i:first-of-type {
+        right: auto;
+        left: 100%;
+        --at: 100% 0;
+      }
+      [dir="ltr"] .bot i:last-of-type {
+        right: auto;
+        left: 0;
+        --at: 100% 0;
+      }
+      .show {
+        position: absolute !important;
+        bottom: 20px;
+        inset-inline-end: 20px;
+        width: 290px;
+        padding: 16px 20px;
+        border-radius: 20px;
+        background: #15161acc;
+        backdrop-filter: blur(10px);
+        border: 1px solid #fff2;
+      }
+      .show h3 {
+        font-size: 24px;
+      }
+      .show p {
+        font-size: 13px;
+        color: #c9c8c5;
+        min-height: 50px;
+        transition: opacity 0.3s;
+      }
+      .dots {
+        display: flex;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .dots button {
+        flex: 1;
+        height: 14px;
+        border: 0;
+        background: linear-gradient(#ffffff40, #ffffff40) center/100% 2px
+          no-repeat;
+      }
+      .dots button.on {
+        background-image: linear-gradient(#fff, #fff);
+      }
+      section {
+        padding: 90px 10px 0;
+      }
+      h2 {
+        font-size: clamp(34px, 5vw, 52px);
+        margin-bottom: 24px;
+      }
+      .rows {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 30px;
+      }
+      .rows div {
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+      .rows p,
+      .proj p,
+      .about p {
+        color: var(--mute);
+      }
+      h3 {
+        font-size: 28px;
+      }
+      .proj a {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 20px;
+        align-items: center;
+        padding: 22px 8px;
+        border-bottom: 1px solid var(--line);
+        transition:
+          padding 0.3s,
+          background 0.3s;
+      }
+      .proj a:hover {
+        background: var(--card);
+        padding-inline: 22px;
+      }
+      .proj p {
+        grid-column: 1;
+      }
+      .proj span {
+        grid-area: 1/2/3/3;
+        font-size: 14px;
+      }
+      .about {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+        gap: 36px;
+        align-items: center;
+      }
+      pre {
+        direction: ltr;
+        text-align: left;
+        overflow-x: auto;
+        background: #101114;
+        color: #d9d8d5;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px;
+        font:
+          14px/1.9 ui-monospace,
+          monospace;
+      }
+      pre em {
+        color: #85878d;
+        font-style: normal;
+      }
+      footer {
+        margin-top: 90px;
+        padding: 40px 10px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .rv {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.8s,
+          transform 0.8s;
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          padding: 6px;
+        }
+        .frame {
+          padding: 8px;
+        }
+        nav {
+          top: 84px;
+          inset-inline-start: 20px;
+          gap: 16px;
+        }
+        .hero {
+          justify-content: flex-start;
+          padding-top: 150px;
+          padding-bottom: 110px;
+        }
+        .show {
+          position: relative !important;
+          inset: auto;
+          width: 100%;
+          margin-top: 150px;
+        }
+        .top .x {
+          display: none;
+        }
+        .bot {
+          gap: 14px;
+          padding-inline: 12px;
+        }
+        .bot b {
+          font-size: 17px;
+        }
+        .bot small {
+          font-size: 10px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+        .rv {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      /* The frame is light in both themes, so its content stays dark */
+      .tab {
+        color: #222327;
+      }
+      .tab .pill {
+        border-color: #c9c6bf;
+      }
+      .bot small {
+        color: #5d5f65;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="frame">
+        <header class="hero">
+          <svg
+            class="sky"
+            viewBox="0 0 800 600"
+            preserveAspectRatio="xMidYMax slice"
+            aria-hidden="true"
+          >
+            <path
+              fill="#0d0e11"
+              d="M400 205l18 30q70 55 150 62l-18 14h-40v22q55 35 120 38l-25 17h-30v62H225v-62h-30l-25-17q65-3 120-38v-22h-40l-18-14q80-7 150-62z"
+            />
+            <path
+              fill="#b9b2a6"
+              opacity=".55"
+              d="M330 392h140v35q-70 14-140 0z"
+            />
+            <path
+              stroke="#fff"
+              opacity=".08"
+              d="M400 450L120 600M400 450L280 600M400 450L520 600M400 450L680 600"
+            />
+          </svg>
+          <nav>
+            <a class="logo" href="#">Py</a><a href="#work" data-k="work"></a
+            ><a href="#skills" data-k="skills"></a
+            ><a href="#about" data-k="about"></a>
+          </nav>
+          <div class="tab top">
+            <i></i><button class="pill" id="lang"></button
+            ><button class="pill" id="theme"></button
+            ><a
+              class="pill x"
+              href="https://t.me/ParsaPyth"
+              target="_blank"
+              rel="noopener"
+              dir="ltr"
+              >@ParsaPyth</a
+            ><i></i>
+          </div>
+          <h1 data-k="h1"></h1>
+          <p class="sub" data-k="sub"></p>
+          <div><a class="btn" href="#work" data-k="see"></a></div>
+          <aside class="show">
+            <h3 id="st"></h3>
+            <p id="sd"></p>
+            <a class="btn" href="#work" data-k="all"></a>
+            <div class="dots" id="dots"></div>
+          </aside>
+          <div class="tab bot">
+            <i></i>
+            <div><b>AI</b><small data-k="s1"></small></div>
+            <div><b>Python</b><small data-k="s2"></small></div>
+            <div><b>Vibe</b><small>Coding</small></div>
+            <i></i>
+          </div>
+        </header>
+      </div>
+      <main>
+        <section id="work" class="rv">
+          <h2 data-k="work"></h2>
+          <div class="proj" id="list"></div>
+        </section>
+        <section id="skills" class="rv">
+          <h2 data-k="skills"></h2>
+          <div class="rows" id="sk"></div>
+        </section>
+        <section id="about" class="rv">
+          <h2 data-k="about"></h2>
+          <div class="about">
+            <p data-k="bio"></p>
+            <pre><em># parsa.py</em>
+class ParsaPyth:
+    skills = ["AI", "Python", "Vibe Coding"]
+
+    def build(self, idea):
+        return f"{idea} -> online"</pre>
+          </div>
+        </section>
+      </main>
+      <footer class="rv">
+        <h3 data-k="cta"></h3>
+        <a
+          class="btn"
+          href="https://t.me/ParsaPyth"
+          target="_blank"
+          rel="noopener"
+          data-k="msg"
+        ></a>
+      </footer>
+    </div>
+    <script>
+      const T = {
+        work: ["پروژه‌ها", "Projects"],
+        skills: ["مهارت‌ها", "Skills"],
+        about: ["درباره من", "About"],
+        h1: [
+          "ایده‌ی شما، با کد و هوش مصنوعی زنده می‌شود",
+          "Your idea, brought to life with code and AI",
+        ],
+        sub: [
+          "من پارسا هستم؛ طراح سایت و برنامه‌نویس. سایت کامل می‌سازم و با پایتون و AI کار می‌کنم.",
+          "I’m Parsa, a web designer and programmer. I build complete websites and work with Python and AI.",
+        ],
+        see: ["دیدن پروژه‌ها", "See my projects"],
+        all: ["همه‌ی پروژه‌ها", "All projects"],
+        s1: ["ساخت با هوش مصنوعی", "Built with AI"],
+        s2: ["زبان اصلی من", "My core language"],
+        bio: [
+          "با نام Parsa Pyth در پروژه‌های شخصی و تیمی فعالیت می‌کنم. از طراحی ظاهر تا نوشتن منطق برنامه، هوش مصنوعی را کنار کدنویسی می‌گذارم تا ایده سریع‌تر به محصول واقعی برسد.",
+          "I work on personal and team projects as Parsa Pyth. From interface design to program logic, I pair AI with code so ideas become real products faster.",
+        ],
+        cta: ["پروژه‌ای در ذهن دارید؟", "Have a project in mind?"],
+        msg: ["پیام در تلگرام", "Message me on Telegram"],
+      };
+      // Projects: [fa title, en title, fa text, en text, link]
+      const P = [
+        [
+          "سایت فروشگاهی",
+          "Online store",
+          "نمونه: فروشگاه کامل و واکنش‌گرا",
+          "Sample: a complete responsive shop",
+          "",
+        ],
+        [
+          "ربات تلگرام",
+          "Telegram bot",
+          "نمونه: ربات پایتون برای کارهای خودکار",
+          "Sample: a Python automation bot",
+          "",
+        ],
+        [
+          "دستیار هوشمند",
+          "AI assistant",
+          "نمونه: گفت‌وگو و پاسخ با هوش مصنوعی",
+          "Sample: AI-powered chat and answers",
+          "",
+        ],
+        [
+          "لندینگ پیج",
+          "Landing page",
+          "نمونه: ساخته‌شده با وایب کدینگ",
+          "Sample: made by vibe coding",
+          "",
+        ],
+      ];
+      const S = [
+        [
+          "ساخت سایت کامل",
+          "Full websites",
+          "از طراحی تا انتشار آنلاین، با کمک هوش مصنوعی.",
+          "From design to launch, with the help of AI.",
+        ],
+        [
+          "برنامه‌نویسی AI",
+          "AI programming",
+          "افزودن قابلیت‌های هوشمند به ابزارها و برنامه‌ها.",
+          "Adding smart features to tools and apps.",
+        ],
+        [
+          "وایب کدینگ",
+          "Vibe coding",
+          "ساخت سریع نمونه و محصول با هدایت مدل‌های AI.",
+          "Fast prototypes and products by directing AI models.",
+        ],
+        [
+          "پایتون",
+          "Python",
+          "ربات، اسکریپت، خودکارسازی و بک‌اند.",
+          "Bots, scripts, automation and back ends.",
+        ],
+      ];
+      const $ = (s) => document.querySelector(s),
+        R = document.documentElement,
+        get = (k) => {
+          try {
+            return localStorage.getItem(k);
+          } catch (e) {}
+        },
+        set = (k, v) => {
+          try {
+            localStorage.setItem(k, v);
+          } catch (e) {}
+        };
+      let l = get("lang") === "en" ? 1 : 0,
+        th = get("theme") === "light" ? "light" : "dark",
+        n = 0;
+      function slide() {
+        $("#st").textContent = P[n][l];
+        $("#sd").textContent = P[n][2 + l];
+        [...$("#dots").children].forEach((d, i) =>
+          d.classList.toggle("on", i === n),
+        );
+      }
+      function render() {
+        R.lang = l ? "en-US" : "fa";
+        R.dir = l ? "ltr" : "rtl";
+        R.dataset.theme = th;
+        document
+          .querySelectorAll("[data-k]")
+          .forEach((e) => (e.textContent = T[e.dataset.k][l]));
+        $("#lang").textContent = l ? "فارسی" : "EN";
+        $("#theme").textContent = th === "dark" ? "☀" : "☾";
+        $("#theme").setAttribute("aria-label", l ? "Change theme" : "تغییر تم");
+        $("#list").innerHTML = P.map(
+          (p) =>
+            `<a href="${p[4] || "https://t.me/ParsaPyth"}" target="_blank" rel="noopener"><h3>${p[l]}</h3><p>${p[2 + l]}</p><span>${p[4] ? (l ? "Visit site" : "ورود به سایت") : l ? "Ask for a demo" : "درخواست دمو"}</span></a>`,
+        ).join("");
+        $("#sk").innerHTML = S.map(
+          (s) => `<div><h3>${s[l]}</h3><p>${s[2 + l]}</p></div>`,
+        ).join("");
+        slide();
+      }
+      P.forEach((p, i) => {
+        const b = document.createElement("button");
+        b.setAttribute("aria-label", p[1]);
+        b.onclick = () => {
+          n = i;
+          slide();
+        };
+        $("#dots").append(b);
+      });
+      $("#lang").onclick = () => {
+        l = 1 - l;
+        set("lang", l ? "en" : "fa");
+        render();
+      };
+      $("#theme").onclick = () => {
+        th = th === "dark" ? "light" : "dark";
+        set("theme", th);
+        render();
+      };
+      render();
+      if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
+        setInterval(() => {
+          n = (n + 1) % P.length;
+          slide();
+        }, 4500);
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => e.isIntersecting && e.target.classList.add("in")),
+        { threshold: 0.08 },
+      );
+      document.querySelectorAll(".rv").forEach((e) => io.observe(e));
+      function icon() {
+        const c = document.createElement("canvas");
+        c.width = c.height = 192;
+        const x = c.getContext("2d");
+        x.fillStyle = "#0c0d0f";
+        x.fillRect(0, 0, 192, 192);
+        x.fillStyle = "#f6f3ec";
+        x.font = "108px Marcellus,serif";
+        x.textAlign = "center";
+        x.fillText("Py", 96, 128);
+        $("#ico").href = $("#tch").href = c.toDataURL();
+      }
+      document.fonts.load("108px Marcellus", "Py").then(icon, icon);
+    </script>
+  </body>
+</html>
