@@ -1,0 +1,10 @@
+---
+import { translations, type Language } from "../i18n/translations";
+const { lang } = Astro.props as { lang: Language };
+const t = translations[lang];
+---
+<footer class="site-footer">
+  <a class="wordmark" href={lang === "fa" ? "/fa/" : "/"}>Parsa<span>Pyth</span><i>.</i></a>
+  <p>{t.footer} <span>© {new Date().getFullYear()} ParsaPyth</span></p>
+  <a href="#top" class="back-top">↑</a>
+</footer>
