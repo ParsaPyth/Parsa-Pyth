@@ -1,0 +1,27 @@
+---
+import { translations, type Language } from "../i18n/translations";
+const { lang } = Astro.props as { lang: Language };
+const t = translations[lang];
+const prefix = lang === "fa" ? "/fa" : "";
+---
+<header class="site-header">
+  <a class="wordmark" href={`${prefix}/`} aria-label="ParsaPyth home">Parsa<span>Pyth</span><i>.</i></a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a href={`${prefix}/#about`}>{t.nav.about}</a>
+    <a href={`${prefix}/#skills`}>{t.nav.skills}</a>
+    <a href={`${prefix}/#projects`}>{t.nav.projects}</a>
+    <a href={`${prefix}/#experience`}>{t.nav.experience}</a>
+    <a href={`${prefix}/blog`}>{t.nav.blog}</a>
+    <a href={`${prefix}/#contact`}>{t.nav.contact}</a>
+  </nav>
+  <div class="header-actions">
+    <a class="language-link" href={lang === "en" ? "/fa/" : "/"}>{lang === "en" ? "FA" : "EN"}</a>
+    <button class="icon-button" data-theme-toggle aria-label="Toggle color theme">◐</button>
+    <button class="icon-button mobile-menu-button" data-menu-toggle aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+  <nav class="mobile-menu" data-mobile-menu aria-label="Mobile navigation">
+    <a href={`${prefix}/#about`}>{t.nav.about}</a><a href={`${prefix}/#skills`}>{t.nav.skills}</a>
+    <a href={`${prefix}/#projects`}>{t.nav.projects}</a><a href={`${prefix}/#experience`}>{t.nav.experience}</a>
+    <a href={`${prefix}/blog`}>{t.nav.blog}</a><a href={`${prefix}/#contact`}>{t.nav.contact}</a>
+  </nav>
+</header>

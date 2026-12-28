@@ -1,0 +1,16 @@
+---
+const { project, lang } = Astro.props;
+const description = lang === "fa" ? project.descriptionFa : project.description;
+---
+<article class="project-card">
+  <div class="project-card-top"><span>{project.number}</span><span>{project.category}</span></div>
+  <div class="project-art" aria-hidden="true"><span>{project.title.slice(0, 1)}</span><i>↗</i></div>
+  <h3>{project.title}</h3>
+  <p>{description}</p>
+  <div class="tag-list">{project.stack.map((item: string) => <span>{item}</span>)}</div>
+  <div class="project-links">
+    {project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
+    {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Live demo ↗</a>}
+    {!project.github && !project.demo && <span class="placeholder-note">Links to be added</span>}
+  </div>
+</article>
